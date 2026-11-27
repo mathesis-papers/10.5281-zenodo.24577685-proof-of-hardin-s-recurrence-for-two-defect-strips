@@ -28,9 +28,9 @@
         "name": "Wenlin Zhang"
       }
     ],
-    "concept_doi": null,
+    "concept_doi": "10.5281/zenodo.24577685",
     "current_version": 4,
-    "doi": null,
+    "doi": "10.5281/zenodo.24577686",
     "lean_source": {
       "revision": "ce43a5c56872828d361b7cc33f39baf7fb3c38e7",
       "url": "https://github.com/the-omega-institute/trureturing/blob/ce43a5c56872828d361b7cc33f39baf7fb3c38e7/D5/S3/StatisticalMechanics/Potts/StripDefectsTwo/HardinA229697Strip.lean"

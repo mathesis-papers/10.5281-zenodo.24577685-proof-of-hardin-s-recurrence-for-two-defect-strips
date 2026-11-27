@@ -5,13 +5,15 @@
 We prove Hardin's empirical recurrence in OEIS A229697, revision 10 (8 April 2021), Formula, for canonical three-colourings of a 4-by-n horizontal–antidiagonal strip with exactly two monochromatic bonds, for every n ≥ 18. Its rational generating function has reduced denominator (1−9x+15x²−6x³)³: order nine is minimal and the onset 18 is sharp. For A229694 the same argument gives proofs of four further generating functions (R₂, R₃, C₃, C₄) and rederives two known path formulas (R₁, C₂). It also corrects the column-two cross-reference shift.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24577686](https://doi.org/10.5281/zenodo.24577686)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24577685](https://doi.org/10.5281/zenodo.24577685)
 - License: CC-BY-4.0
 - Version: 4
 - Mathesis record: [hardin229697](https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin229697?version=4)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Proof of Hardin's recurrence for two-defect strips. Mathesis, version 4. https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin229697?version=4
+Haobo Ma, Wenlin Zhang (2026). Proof of Hardin's recurrence for two-defect strips. Mathesis, version 4. https://doi.org/10.5281/zenodo.24577686
 
 ## Statement progress
 
