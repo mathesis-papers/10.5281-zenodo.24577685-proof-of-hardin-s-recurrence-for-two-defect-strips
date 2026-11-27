@@ -1,0 +1,29 @@
+# Proof of Hardin's recurrence for two-defect strips
+
+**Authors:** Haobo Ma, Wenlin Zhang
+
+We prove Hardin's empirical recurrence in OEIS A229697, revision 10 (8 April 2021), Formula, for canonical three-colourings of a 4-by-n horizontal–antidiagonal strip with exactly two monochromatic bonds, for every n ≥ 18. Its rational generating function has reduced denominator (1−9x+15x²−6x³)³: order nine is minimal and the onset 18 is sharp. For A229694 the same argument gives proofs of four further generating functions (R₂, R₃, C₃, C₄) and rederives two known path formulas (R₁, C₂). It also corrects the column-two cross-reference shift.
+
+- PDF: [frozen public file](paper.pdf)
+- License: CC-BY-4.0
+- Version: 4
+- Mathesis record: [hardin229697](https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin229697?version=4)
+
+## How to cite
+
+Haobo Ma, Wenlin Zhang (2026). Proof of Hardin's recurrence for two-defect strips. Mathesis, version 4. https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin229697?version=4
+
+## Statement progress
+
+| Statement | Formalization status | Source | Verification basis |
+|---|---|---|---|
+| Theorem (s1) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/ce43a5c56872828d361b7cc33f39baf7fb3c38e7/D5/S3/StatisticalMechanics/Potts/StripDefectsTwo/HardinA229697Strip.lean) | No public receipt |
+| Lemma (s2) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/ce43a5c56872828d361b7cc33f39baf7fb3c38e7/D5/S3/StatisticalMechanics/Potts/StripDefectsTwo/HardinA229697Strip.lean) | No public receipt |
+| Corollary (s3) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/ce43a5c56872828d361b7cc33f39baf7fb3c38e7/D5/S3/StatisticalMechanics/Potts/StripDefectsTwo/HardinA229697Strip.lean) | No public receipt |
+| Corollary (s4) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/ce43a5c56872828d361b7cc33f39baf7fb3c38e7/D5/S3/StatisticalMechanics/Potts/StripDefectsTwo/HardinA229697Strip.lean) | No public receipt |
+| Corollary (s5) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/ce43a5c56872828d361b7cc33f39baf7fb3c38e7/D5/S3/StatisticalMechanics/Potts/StripDefectsTwo/HardinA229697Strip.lean) | No public receipt |
+| Corollary (s6) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/ce43a5c56872828d361b7cc33f39baf7fb3c38e7/D5/S3/StatisticalMechanics/Potts/StripDefectsTwo/HardinA229697Strip.lean) | No public receipt |
+
+## Contributions
+
+Original authors are listed above. Formalization contributors and attribution are retained in `formalization/nodes.json`; repository pull requests do not confer verification or credit. Submit formalization attempts through the Mathesis attempt path described in [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,0 +1,731 @@
+{
+  "arithmetic": "exact integers and rational numbers",
+  "families": [
+    {
+      "orientation": "row",
+      "width": 1,
+      "states": 3,
+      "denominator_base": [
+        1,
+        -2
+      ],
+      "denominator": [
+        1,
+        -6,
+        12,
+        -8
+      ],
+      "onset": 7,
+      "numerator": [
+        0,
+        0,
+        0,
+        1,
+        -3,
+        6,
+        -4
+      ],
+      "remainder_mod_base": [
+        "1/16"
+      ],
+      "vector_residual": [
+        0,
+        0,
+        0
+      ],
+      "scalar_residuals": [
+        0,
+        0,
+        0
+      ],
+      "transition_pairs_checked": 9,
+      "minimal_eventual_order": 3,
+      "last_recurrence_failure": -4,
+      "initial_values": [
+        0,
+        0,
+        1,
+        3,
+        12,
+        40,
+        120,
+        336,
+        896,
+        2304,
+        5760
+      ]
+    },
+    {
+      "orientation": "row",
+      "width": 2,
+      "states": 6,
+      "denominator_base": [
+        1,
+        -3
+      ],
+      "denominator": [
+        1,
+        -9,
+        27,
+        -27
+      ],
+      "onset": 7,
+      "numerator": [
+        0,
+        0,
+        3,
+        16,
+        -61,
+        46,
+        -8
+      ],
+      "remainder_mod_base": [
+        "256/729"
+      ],
+      "vector_residual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scalar_residuals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transition_pairs_checked": 81,
+      "minimal_eventual_order": 3,
+      "last_recurrence_failure": -8,
+      "initial_values": [
+        0,
+        3,
+        43,
+        245,
+        1171,
+        5077,
+        20691,
+        80757,
+        305235,
+        1125333,
+        4067091
+      ]
+    },
+    {
+      "orientation": "row",
+      "width": 3,
+      "states": 15,
+      "denominator_base": [
+        1,
+        -5,
+        2
+      ],
+      "denominator": [
+        1,
+        -15,
+        81,
+        -185,
+        162,
+        -60,
+        8
+      ],
+      "onset": 11,
+      "numerator": [
+        0,
+        0,
+        40,
+        26,
+        -1073,
+        2976,
+        -5085,
+        6260,
+        -2744,
+        -192,
+        -64
+      ],
+      "remainder_mod_base": [
+        "3826827/32",
+        "-17456157/32"
+      ],
+      "vector_residual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scalar_residuals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transition_pairs_checked": 729,
+      "minimal_eventual_order": 6,
+      "last_recurrence_failure": -64,
+      "initial_values": [
+        0,
+        40,
+        626,
+        5077,
+        35825,
+        230383,
+        1400413,
+        8184819,
+        46455457,
+        257724695,
+        1403839397
+      ]
+    },
+    {
+      "orientation": "row",
+      "width": 4,
+      "states": 42,
+      "denominator_base": [
+        1,
+        -9,
+        15,
+        -6
+      ],
+      "denominator": [
+        1,
+        -27,
+        288,
+        -1557,
+        4644,
+        -8073,
+        8343,
+        -5022,
+        1620,
+        -216
+      ],
+      "onset": 18,
+      "numerator": [
+        0,
+        0,
+        336,
+        -2340,
+        -4239,
+        84162,
+        -397910,
+        1300479,
+        -3271908,
+        6458343,
+        -9582351,
+        8545887,
+        -2743632,
+        -1672344,
+        1496592,
+        -51840,
+        -248832,
+        62208
+      ],
+      "remainder_mod_base": [
+        "4004141/4608",
+        "-30308863/4608",
+        "16908881/4608"
+      ],
+      "vector_residual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scalar_residuals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transition_pairs_checked": 6561,
+      "minimal_eventual_order": 9,
+      "last_recurrence_failure": 62208,
+      "initial_values": [
+        0,
+        336,
+        6732,
+        80757,
+        848937,
+        8186713,
+        75035643,
+        663220698,
+        5704874295,
+        48038840103,
+        397625913450
+      ]
+    },
+    {
+      "orientation": "column",
+      "width": 2,
+      "states": 6,
+      "denominator_base": [
+        1,
+        -4
+      ],
+      "denominator": [
+        1,
+        -12,
+        48,
+        -64
+      ],
+      "onset": 4,
+      "numerator": [
+        0,
+        0,
+        3,
+        4
+      ],
+      "remainder_mod_base": [
+        "1/4"
+      ],
+      "vector_residual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scalar_residuals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transition_pairs_checked": 81,
+      "minimal_eventual_order": 3,
+      "last_recurrence_failure": 4,
+      "initial_values": [
+        0,
+        3,
+        40,
+        336,
+        2304,
+        14080,
+        79872,
+        430080,
+        2228224,
+        11206656,
+        55050240
+      ]
+    },
+    {
+      "orientation": "column",
+      "width": 3,
+      "states": 15,
+      "denominator_base": [
+        1,
+        -6
+      ],
+      "denominator": [
+        1,
+        -18,
+        108,
+        -216
+      ],
+      "onset": 5,
+      "numerator": [
+        0,
+        1,
+        25,
+        -40,
+        -108
+      ],
+      "remainder_mod_base": [
+        "16/27"
+      ],
+      "vector_residual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scalar_residuals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transition_pairs_checked": 729,
+      "minimal_eventual_order": 3,
+      "last_recurrence_failure": -108,
+      "initial_values": [
+        1,
+        43,
+        626,
+        6732,
+        62856,
+        539568,
+        4377888,
+        34105536,
+        257634432,
+        1899645696,
+        13735899648
+      ]
+    },
+    {
+      "orientation": "column",
+      "width": 4,
+      "states": 42,
+      "denominator_base": [
+        1,
+        -9
+      ],
+      "denominator": [
+        1,
+        -27,
+        243,
+        -729
+      ],
+      "onset": 5,
+      "numerator": [
+        0,
+        3,
+        164,
+        -809,
+        1026
+      ],
+      "remainder_mod_base": [
+        "1024/729"
+      ],
+      "vector_residual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1944,
+        1944,
+        0,
+        0,
+        0,
+        -1944,
+        -1944,
+        0,
+        0,
+        0,
+        -5832,
+        0,
+        -5832,
+        1944,
+        -8424,
+        -8424,
+        0,
+        0,
+        0,
+        14256,
+        14256,
+        -1944
+      ],
+      "scalar_residuals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transition_pairs_checked": 6561,
+      "minimal_eventual_order": 3,
+      "last_recurrence_failure": 1026,
+      "initial_values": [
+        3,
+        245,
+        5077,
+        80757,
+        1125333,
+        14461173,
+        175867605,
+        2054728053,
+        23284024533,
+        257577229557,
+        2794463987157
+      ]
+    }
+  ],
+  "canonical_enumerations": [
+    {
+      "height": 1,
+      "length": 1,
+      "value": 0
+    },
+    {
+      "height": 1,
+      "length": 2,
+      "value": 0
+    },
+    {
+      "height": 1,
+      "length": 3,
+      "value": 1
+    },
+    {
+      "height": 1,
+      "length": 4,
+      "value": 3
+    },
+    {
+      "height": 1,
+      "length": 5,
+      "value": 12
+    },
+    {
+      "height": 1,
+      "length": 6,
+      "value": 40
+    },
+    {
+      "height": 2,
+      "length": 1,
+      "value": 0
+    },
+    {
+      "height": 2,
+      "length": 2,
+      "value": 3
+    },
+    {
+      "height": 2,
+      "length": 3,
+      "value": 43
+    },
+    {
+      "height": 2,
+      "length": 4,
+      "value": 245
+    },
+    {
+      "height": 2,
+      "length": 5,
+      "value": 1171
+    },
+    {
+      "height": 2,
+      "length": 6,
+      "value": 5077
+    },
+    {
+      "height": 3,
+      "length": 1,
+      "value": 0
+    },
+    {
+      "height": 3,
+      "length": 2,
+      "value": 40
+    },
+    {
+      "height": 3,
+      "length": 3,
+      "value": 626
+    },
+    {
+      "height": 3,
+      "length": 4,
+      "value": 5077
+    },
+    {
+      "height": 4,
+      "length": 1,
+      "value": 0
+    },
+    {
+      "height": 4,
+      "length": 2,
+      "value": 336
+    },
+    {
+      "height": 4,
+      "length": 3,
+      "value": 6732
+    }
+  ],
+  "A229694_row_entries_checked": 90,
+  "A229694_column_entries_checked": 86,
+  "A229696_terms_checked": 210,
+  "A229697_terms_checked": 210,
+  "A229694_column_2_cross_reference": {
+    "claimed_shift": 1,
+    "correct_shift": -1,
+    "counterexample_height": 2,
+    "actual": 3,
+    "claimed": 336
+  },
+  "coverage": "The matrix identities and Cayley-Hamilton propagation prove the stated recurrences for every index at or above each listed onset."
+}

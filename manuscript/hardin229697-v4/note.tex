@@ -1,0 +1,466 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Proof of Hardin's recurrence for two-defect strips},
+  pdfauthor={Haobo Ma; Wenlin Zhang},
+  pdfsubject={Exact two-defect strip recurrence and rational generating function},
+  pdfkeywords={three-colourings, exact transfer, CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\lstset{language=Python,basicstyle=\ttfamily\scriptsize,columns=fullflexible,
+  keepspaces=true,showstringspaces=false,breaklines=true,frame=single}
+\title{Proof of Hardin's recurrence for two-defect strips}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+  \and Wenlin Zhang\\\small National University of Singapore\\
+  \small ChronoAI Pte Ltd, Singapore}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Hardin's empirical recurrence in OEIS A229697,
+revision~10 (8~April 2021), Formula,
+for canonical three-colourings of a $4\times n$ horizontal--antidiagonal
+strip with exactly two monochromatic bonds, for every $n\ge18$.
+Its rational generating function has reduced denominator
+$(1-9x+15x^2-6x^3)^3$: order nine is minimal and the onset $18$ is sharp.
+For A229694 the same argument gives proofs of four further generating
+functions ($R_2,R_3,C_3,C_4$) and rederives two known path formulas
+($R_1,C_2$). It also corrects the column-two cross-reference shift.
+\end{abstract}
+
+\section{The counting question}
+Hardin's entry~\cite{hardin} records the recurrence as empirical. It is also
+the width-four row of the two-defect array in A229694~\cite{array}.
+The issue is to pass from agreement with initial terms to an identity for
+all lengths. The finite transfer below counts the specified arrays exactly;
+one vector identity then supplies that passage. All arithmetic in its
+certificate is integer arithmetic. The path subfamilies already have explicit
+formulas in Sloane's A002700 and A052482~\cite{sloane2,sloane1}; Barker
+records their recurrence and generating-function formulas in 2015 and 2017,
+respectively. Section~\ref{sec:siblings} recovers those formulas with their
+array interpretation and separates them from the wider-strip results.
+
+An array is a function
+$f:\{0,1,2,3\}\times\{0,\ldots,n-1\}\to\{0,1,2\}$, with $n\ge1$.
+Its bonds are
+\[
+ (i,j)\!\sim\!(i,j+1)\quad(0\le i\le3),\qquad
+ (i+1,j)\!\sim\!(i,j+1)\quad(0\le i\le2),
+ \qquad 0\le j<n-1.
+\]
+There are no vertical or periodic bonds. A defect is a bond with equal
+endpoint colours. Read the cells row by row, from left to right in each
+row. A colouring is \emph{canonical} if the successive new colours in
+this reading are $0$, then $1$, then $2$, omitting colours that do not occur.
+Let $a_n$ count canonical arrays with exactly two defects. In particular,
+$a_1=0$ because a single column has no bonds.
+
+\begin{theorem}\label{thm:main}
+For every integer $n\ge18$,
+\begin{align*}
+a_n={}&27a_{n-1}-288a_{n-2}+1557a_{n-3}-4644a_{n-4}
+       +8073a_{n-5}\\
+     &-8343a_{n-6}+5022a_{n-7}-1620a_{n-8}+216a_{n-9}.
+\end{align*}
+\end{theorem}
+
+\section{An exact transfer}
+For a finite colour word $w$, write $\kappa(w)$ for its first-occurrence
+normalization. Thus $\kappa(2201)=0012$.
+There are fourteen normalized columns of height four over three colours:
+\[
+\begin{split}
+\mathcal R=\{&0000,0001,0010,0011,0012,0100,0101,\\
+             &0102,0110,0111,0112,0120,0121,0122\},
+\end{split}
+\]
+in the displayed lexicographic order. Each represents an orbit of columns
+under a global permutation of the three colours. There are three labelled
+columns in the orbit of $0000$, and six in each of the other thirteen orbits.
+
+For adjacent columns $p,q\in\{0,1,2\}^4$, define
+\begin{equation}\label{eq:cost}
+ b(p,q)=\sum_{i=0}^3[p_i=q_i]+\sum_{i=0}^2[p_{i+1}=q_i],
+\end{equation}
+where $[P]$ is $1$ or $0$ according as $P$ is true or false.
+For $d=0,1,2$ define the $14\times14$ matrix
+\begin{equation}\label{eq:block}
+ (B_d)_{r,s}=\#\{q\in\{0,1,2\}^4:\kappa(q)=s,\ b(r,q)=d\},
+ \qquad r,s\in\mathcal R.
+\end{equation}
+This definition enumerates at most $14\cdot81$ pairs for each $d$;
+it gives every entry without an externally supplied transition table.
+
+States are $(d,r)$, with $d\in\{0,1,2\}$ the number of defects already used
+and $r\in\mathcal R$ the last-column orbit. Order states by $14d+r$,
+where $r$ here denotes its zero-based position in $\mathcal R$, and set
+\begin{equation}\label{eq:transfer}
+ T=\begin{pmatrix}B_0&B_1&B_2\\0&B_0&B_1\\0&0&B_0\end{pmatrix},\quad
+ u=(3,\underbrace{6,\ldots,6}_{13},\underbrace{0,\ldots,0}_{28}),\quad
+ z=(\underbrace{0,\ldots,0}_{28},\underbrace{1,\ldots,1}_{14})^{\mathsf t}.
+\end{equation}
+
+\begin{lemma}\label{lem:count}
+For all $n\ge1$, the labelled two-defect count is $uT^{n-1}z=6a_n$.
+\end{lemma}
+\begin{proof}
+Simultaneous colour permutations preserve $b$. If $p$ is a labelled
+column and a permutation takes $p$ to $\kappa(p)$, applying that same
+permutation to $q$ gives a bijection between successors with any specified
+cost and normalized last column. Thus the transition counts
+\eqref{eq:block} apply to every labelled prefix, not just a canonical one.
+The first column has zero defects and orbit multiplicities given by $u$.
+Appending a column adds exactly the cost~\eqref{eq:cost}. Defects cannot
+decrease, so dropping transitions past two defects loses no accepted array.
+Induction on the number of columns now proves that $uT^{n-1}$ counts
+labelled prefixes by state; $z$ selects exactly two defects.
+
+Every constant array has $7(n-1)$ defects, which is never two. Hence an
+accepted array uses at least two colours. A colour permutation fixing it
+must fix those two colours and therefore all three; its stabilizer is
+trivial and its orbit has size six. First-occurrence normalization in the
+specified row-major reading picks exactly one array from each such orbit.
+This proves the factor six. Normalizing a last column for the transfer
+does not impose a different reading order on the full array.
+\end{proof}
+
+\section{The finite certificate and its propagation}
+Put $v_m=uT^m$ and
+\[
+(c_0,\ldots,c_8)=(216,-1620,5022,-8343,8073,-4644,1557,-288,27).
+\]
+The finite identity is
+\begin{equation}\label{eq:certificate}
+             v_{17}=\sum_{j=0}^8c_jv_{8+j}.
+\end{equation}
+Appendix~\ref{app:certificate} gives a complete exact-arithmetic certificate
+for this equality from definitions~\eqref{eq:cost}--\eqref{eq:transfer}:
+its 42-coordinate residual is the zero vector. The accompanying
+\texttt{certificate.json} also gives the matrices and all ten vectors
+$v_8,\ldots,v_{17}$. This is a vector identity, rather than a check of a
+finite prefix of the scalar sequence.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $n\ge18$, multiply~\eqref{eq:certificate} on the right by $T^{n-18}z$.
+Lemma~\ref{lem:count} turns its left side into $6a_n$ and its right side
+into $6\sum_{j=0}^8c_ja_{n-9+j}$. Cancel six and read the coefficients
+in reverse order. This gives the asserted recurrence for every $n\ge18$.
+\end{proof}
+
+\section{The reduced generating function}
+\begin{corollary}\label{cor:gf}
+In the ring of formal power series $\mathbb Q[[x]]$,
+\[
+ \sum_{n\ge1}a_nx^n=\frac{P(x)}{(1-9x+15x^2-6x^3)^3},
+\]
+where
+\begin{align*}
+P(x)={}&336x^2-2340x^3-4239x^4+84162x^5-397910x^6\\
+ &+1300479x^7-3271908x^8+6458343x^9-9582351x^{10}\\
+ &+8545887x^{11}-2743632x^{12}-1672344x^{13}
+       +1496592x^{14}\\
+ &-51840x^{15}-248832x^{16}+62208x^{17}.
+\end{align*}
+\end{corollary}
+\begin{proof}
+Write $Q(x)=(1-9x+15x^2-6x^3)^3$. Its coefficient list in ascending
+degree is
+\[
+ (1,-27,288,-1557,4644,-8073,8343,-5022,1620,-216).
+\]
+By Theorem~\ref{thm:main}, every coefficient of degree at least 18 in
+$Q(x)\sum_{n\ge1}a_nx^n$ vanishes. For degrees at most 17, substitution of
+$a_n=uT^{n-1}z/6$ gives exactly the displayed polynomial; the accompanying
+checker supplies each coefficient by this convolution. Since $Q(0)=1$,
+division is valid in $\mathbb Q[[x]]$.
+\end{proof}
+
+\begin{corollary}\label{cor:sharp}
+The minimum order of an eventual homogeneous constant-coefficient
+recurrence over $\mathbb Q$ for $(a_n)$ is nine. The recurrence in
+Theorem~\ref{thm:main} first holds at $n=18$: its residual at $n=17$
+is $62208$.
+\end{corollary}
+\begin{proof}
+Put $q(x)=1-9x+15x^2-6x^3$. Its reciprocal polynomial
+$t^3-9t^2+15t-6$ has no rational root: a rational root would belong to
+$\{\pm1,\pm2,\pm3,\pm6\}$, and direct substitution excludes each.
+Thus $q$ is irreducible over $\mathbb Q$. Polynomial division gives
+\[
+ P(x)\equiv
+ \frac{4004141-30308863x+16908881x^2}{4608}\pmod {q(x)},
+\]
+so $\gcd(P,q^3)=1$. If a polynomial $R$ encodes any eventual recurrence,
+then $R\sum a_nx^n$ is a polynomial; the reduced denominator $q^3$
+must divide $R$. This proves the order bound and its attainment.
+Finally $[x^{17}]P=62208$ is exactly the residual at $17$, whereas
+all coefficients from degree $18$ on vanish.
+\end{proof}
+
+\section{Sibling rows and columns}\label{sec:siblings}
+Let $A(h,k)$ denote the same canonical two-defect count for an
+$h\times k$ array. Thus $a_k=A(4,k)$, and Hardin's A229694 is the
+array $A$. Write
+\[
+ R_h(x)=\sum_{k\ge1}A(h,k)x^k,\qquad
+ C_k(x)=\sum_{h\ge1}A(h,k)x^h.
+\]
+
+\begin{corollary}\label{cor:siblings}
+The generating functions in Table~\ref{tab:families} are $P_f(x)/q_f(x)^3$.
+For each nonzero family, $3\deg q_f$ is its minimum eventual recurrence
+order, and $N_f$ is the sharp first index at which its normalized recurrence
+holds for every later index. Also $C_1(x)=0$.
+\end{corollary}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Family & $q_f(x)$ & $P_f(x)$ & $N_f$\\\midrule
+$R_1$ & $1-2x$ & $x^3-3x^4+6x^5-4x^6$ & $7$\\
+$R_2$ & $1-3x$ & $3x^2+16x^3-61x^4+46x^5-8x^6$ & $7$\\
+$R_3$ & $1-5x+2x^2$ & $P_3(x)$ below & $11$\\
+$R_4$ & $1-9x+15x^2-6x^3$ & $P(x)$ in Corollary~\ref{cor:gf} & $18$\\
+$C_2$ & $1-4x$ & $3x^2+4x^3$ & $4$\\
+$C_3$ & $1-6x$ & $x+25x^2-40x^3-108x^4$ & $5$\\
+$C_4$ & $1-9x$ & $3x+164x^2-809x^3+1026x^4$ & $5$\\
+\bottomrule
+\end{tabular}
+\caption{Exact generating functions and sharp recurrence onsets.}\label{tab:families}
+\smallskip
+\parbox{.93\linewidth}{\raggedright
+The rows $R_2$, $C_3$ and $C_4$ prove R.~J.~Mathar's empirical
+generating functions of 29~September 2013 in A229695, A229689 and
+A229690, respectively~\cite{row2,col3,col4}.}
+\end{table}
+Here
+\begin{align*}
+P_3(x)={}&40x^2+26x^3-1073x^4+2976x^5-5085x^6\\
+         &+6260x^7-2744x^8-192x^9-64x^{10}.
+\end{align*}
+
+\begin{proof}
+The row construction in Section~2 applies verbatim with height $h$.
+There are $(3^h+3)/6$ column orbits: Burnside's lemma counts $3^h$
+words fixed by the identity, one by each transposition, and none by a
+three-cycle. For the column families sweep by rows of length $k$ instead.
+For two successive rows $p,q$ put
+\[
+ H(q)=\sum_{j=0}^{k-2}[q_j=q_{j+1}],\qquad
+ D(p,q)=\sum_{j=0}^{k-2}[p_{j+1}=q_j].
+\]
+The first row contributes $H(p)$; a new row contributes $H(q)+D(p,q)$.
+Use these costs in the same three-budget-state construction, assigning
+each first-row orbit its labelled multiplicity at budget $H(p)$ and
+discarding costs exceeding two.
+The terminal vector again selects budget two. This proves the labelled
+count $u_fT_f^{m-1}z_f$ in either orientation.
+
+There is one normalization exception. A constant $h\times k$ array has
+$(2h-1)(k-1)$ defects, so the two-defect case is constant precisely when
+$(h,k)=(1,3)$. Its three labelled versions represent one canonical array,
+rather than half an array. Consequently divide the labelled count by six
+and add $1/2$ at this single pair. This accounts for the exceptional early
+coefficient in $R_1$ and $C_3$.
+
+Here is the complete finite criterion used for the displayed formulas.
+If $q_f^3=\sum_{i=0}^{r}d_ix^i$ and $D_f$ is the matrix dimension, set
+\[
+ w_f=\sum_{i=0}^{r}d_i u_fT_f^{N_f-1-i}.
+\]
+The code \texttt{verify\_siblings.py} constructs these matrices from the
+cost formulas above. It gives
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$f$ & $R_1$ & $R_2$ & $R_3$ & $R_4$ & $C_2$ & $C_3$ & $C_4$\\
+$D_f$ & 3 & 6 & 15 & 42 & 6 & 15 & 42\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first six families $w_f=0$ in every coordinate. For $C_4$,
+$w_fT_f^jz_f=0$ for all $0\le j<42$. These are exact integer identities,
+not a fitted recurrence. Cayley--Hamilton expresses $T_f^{D_f}$ as a
+linear combination of its preceding powers, and multiplication and
+induction give $w_fT_f^jz_f=0$ for every $j\ge0$. The normalization
+exception lies before all indices involved. Hence the recurrences hold
+for every $m\ge N_f$; multiplication by $q_f^3$ and direct convolution
+of the first $N_f-1$ coefficients give exactly Table~\ref{tab:families}.
+
+The linear $q_f$ are irreducible, and $1-5x+2x^2$ has nonsquare
+discriminant $17$. The remainders of $P_f$ modulo $q_f$, in table order,
+are
+\begin{gather*}
+\frac1{16},\quad\frac{256}{729},\quad
+\frac{3826827-17456157x}{32},\\
+\frac{4004141-30308863x+16908881x^2}{4608},\quad
+\frac14,\quad\frac{16}{27},\quad\frac{1024}{729}.
+\end{gather*}
+All are nonzero. The proof of Corollary~\ref{cor:sharp} therefore gives
+each minimum order. Each numerator has degree $N_f-1$ and a nonzero
+leading coefficient, giving the claimed sharp onset. Finally $k=1$
+has no bonds, so $A(h,1)=0$.
+\end{proof}
+
+The path formulas also have a direct explanation. A path on $v$ vertices
+has $3\binom{v-1}{2}2^{v-3}$ labelled colourings with two defects:
+choose the two equal-colour edges, choose the first colour in three ways,
+and choose either unequal successor at every other edge. For $v\ge4$
+the colour action is free. A single row is a path with $v=k$, while
+the two-column graph is a path with $v=2h$. Thus
+\begin{equation}\label{eq:path}
+ A(1,k)=\tfrac12\binom{k-1}{2}2^{k-3}\ (k\ge4),\qquad
+ A(h,2)=\binom{2h-1}{2}2^{2h-4}\ (h\ge2).
+\end{equation}
+The first formula is A052482$(k-2)$, as recorded in A229694; the
+second is A002700$(h-1)$, not A002700$(h+1)$ as its Crossrefs line says.
+At $h=2$ the actual count is $3$, whereas A002700$(3)=336$.
+This corrects an indexing shift, not the strip counts.
+
+\begin{corollary}\label{cor:general}
+For each fixed height $h\ge1$ and defect budget $b\ge0$, the generating
+function for canonical three-colourings with exactly $b$ defects is rational.
+It has a denominator dividing $\det(I-xB_0)^{b+1}$, where $B_0$ is the
+zero-defect column-orbit matrix of dimension $(3^h+3)/6$.
+\end{corollary}
+\begin{proof}
+This is an instance of the standard transfer-matrix method
+\cite[\S4.7, Theorem~4.7.2]{stanley}.
+Use budget states $0,\ldots,b$. The transfer $T$ is block upper triangular
+with $B_0$ on its diagonal, so
+$\det(I-xT)=\det(I-xB_0)^{b+1}$. Summing its powers gives the labelled generating
+function $xu(I-xT)^{-1}z$. The canonical generating function is one-sixth
+of it plus $\tfrac12x^{1+b/(2h-1)}$ when $(2h-1)\mid b$, and with no
+correction otherwise. Indeed the constant arrays have exactly
+$(2h-1)(k-1)$ defects; every other colour orbit has size six.
+The adjugate formula and this polynomial correction prove the assertion.
+\end{proof}
+
+\section{Source coverage and verification scope}
+The first nine values are
+\[
+0,\ 336,\ 6732,\ 80757,\ 848937,\ 8186713,\ 75035643,\
+663220698,\ 5704874295.
+\]
+The exact finite checks in \texttt{verify.py} include all $81^2=6561$
+labelled adjacent-column pairs, all 42 coordinates of~\eqref{eq:certificate},
+agreement with an unquotiented 243-state transfer for $1\le n\le30$,
+exhaustive row-major canonical counts for $1\le n\le3$, and agreement
+with Hardin's published table for all $1\le n\le210$. These finite checks
+complement the arbitrary-length matrix argument above.
+
+\begin{center}
+\begin{tabular}{@{}p{.46\linewidth}p{.45\linewidth}@{}}
+\toprule
+Source item & Coverage\\\midrule
+A229697, Formula, $n>17$ & Proved: Theorem~\ref{thm:main}; sharpened in Corollary~\ref{cor:sharp}.\\
+A229694, Formula, row $n=1$; Crossrefs, row 1 & Reproved; prior formula Sloane (2000), Barker (2017): $R_1$, \eqref{eq:path}.\\
+A229694, Formula, rows $n=2,3,4$ & Proved: $R_2,R_3,R_4$. Row 3 is also A229696, Formula.\\
+A229694, Formula, column $k=1$ & Proved: $C_1=0$.\\
+A229694, Formula, column $k=2$ & Reproved; prior formula in A002700, recurrence Barker (2015): $C_2$.\\
+A229694, Formula, columns $k=3,4$ & Proved: $C_3,C_4$.\\
+A229695, A229689, A229690, Formula: Hardin's empirical recurrences and Mathar's empirical g.f.s (29~September 2013) & Proved: $R_2,C_3,C_4$, respectively, as in Table~\ref{tab:families}.\\
+A229694, Crossrefs, column 2 & Refuted-and-corrected: shift $h-1$, with explicit example above.\\
+A229694, Formula, rows $n=5,6,7$; columns $k=5,6,7$ & Not covered.\\
+A229697 and A229696, tables & Exact finite agreement for $1\le n\le210$ in each.\\
+Minimal orders, sharp onsets, arbitrary budget & Not posed; proved in Corollaries~\ref{cor:sharp}, \ref{cor:siblings}, \ref{cor:general}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The pinned Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/ce43a5c56872828d361b7cc33f39baf7fb3c38e7/D5/S3/StatisticalMechanics/Potts/StripDefectsTwo/HardinA229697Strip.lean}{\texttt{HardinA229697Strip.result}}
+states exactly Theorem~\ref{thm:main}, with index $m+18$, $m\in\mathbb N$.
+In the same file \texttt{a} counts literal row-major canonical arrays.
+Its \texttt{finite\_certificate} establishes the exact-budget transfer and
+forward-vector identities used for that recurrence. The pinned declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/ce43a5c56872828d361b7cc33f39baf7fb3c38e7/D5/S3/StatisticalMechanics/Potts/StripDefectsTwo/HardinA229696Strip.lean}{\texttt{HardinA229696Strip.result}}
+states the $R_3$ recurrence of A229696~\cite{row3} for index $m+11$, with its own literal count
+\texttt{a} and \texttt{finite\_certificate}. These declarations cover the
+two stated recurrences. The rational functions, minimum orders, sharp
+onsets, other sibling recurrences, path interpretation and arbitrary-budget
+result have the written proofs above, supported by the specified integer
+identities and rational polynomial divisions.
+The sibling checker also verifies every labelled transition pair for all
+seven families, nineteen canonical enumerations with $1\le h\le4$,
+$1\le k\le6$, $hk\le12$, and every supplied A229694 table entry in the
+covered rows and columns.
+
+\begin{thebibliography}{9}
+\bibitem{hardin}
+R.~H. Hardin, \emph{Number of defective 3-colorings of a 4 X n 0..2 array
+connected horizontally and antidiagonally with exactly two mistakes, and
+colors introduced in row-major 0..2 order}, OEIS A229697, contributed
+27~September 2013; revision~10, 8~April 2021, Name and Formula.
+\url{https://oeis.org/A229697}.
+Exact text: \href{https://github.com/oeis/oeisdata/blob/571197984aeda7b8b680fe3a1f6a43f9898cd441/seq/A229/A229697.seq}{pinned OEIS entry}.
+
+\bibitem{array}
+R.~H. Hardin, \emph{T(n,k) = number of defective 3-colorings of an n X k
+0..2 array connected horizontally and antidiagonally with exactly two
+mistakes, and colors introduced in row-major 0..2 order}, OEIS A229694,
+revision~9 (28~April 2021), Name, Formula and Crossrefs.
+\url{https://oeis.org/A229694}.
+Exact text: \href{https://github.com/oeis/oeisdata/blob/571197984aeda7b8b680fe3a1f6a43f9898cd441/seq/A229/A229694.seq}{pinned OEIS entry}.
+
+\bibitem{row3}
+R.~H. Hardin, \emph{Number of defective 3-colorings of a 3 X n 0..2 array
+connected horizontally and antidiagonally with exactly two mistakes, and
+colors introduced in row-major 0..2 order}, OEIS A229696, revision~8
+(28~April 2021), Name and Formula.
+\url{https://oeis.org/A229696}.
+Exact text: \href{https://github.com/oeis/oeisdata/blob/571197984aeda7b8b680fe3a1f6a43f9898cd441/seq/A229/A229696.seq}{pinned OEIS entry}.
+
+\bibitem{row2}
+R.~H. Hardin, OEIS A229695 (two-row strips), contributed 27~September
+2013; revision~8 (23~July 2025), Formula. Empirical generating function by
+R.~J. Mathar, 29~September 2013. \url{https://oeis.org/A229695}.
+Exact text: \href{https://github.com/oeis/oeisdata/blob/385abf229043514377c94f5581b129e815103c34/seq/A229/A229695.seq}{pinned OEIS entry}.
+
+\bibitem{col3}
+R.~H. Hardin, OEIS A229689 (three-column strips), contributed 27~September
+2013; revision~9 (28~April 2021), Formula. Empirical generating function by
+R.~J. Mathar, 29~September 2013. \url{https://oeis.org/A229689}.
+Exact text: \href{https://github.com/oeis/oeisdata/blob/571197984aeda7b8b680fe3a1f6a43f9898cd441/seq/A229/A229689.seq}{pinned OEIS entry}.
+
+\bibitem{col4}
+R.~H. Hardin, OEIS A229690 (four-column strips), contributed 27~September
+2013; revision~8 (23~July 2025), Formula. Empirical generating function by
+R.~J. Mathar, 29~September 2013. \url{https://oeis.org/A229690}.
+Exact text: \href{https://github.com/oeis/oeisdata/blob/385abf229043514377c94f5581b129e815103c34/seq/A229/A229690.seq}{pinned OEIS entry}.
+
+\bibitem{stanley}
+R.~P. Stanley, \emph{Enumerative Combinatorics}, vol.~1, second edition,
+author's version of 15~July 2011, \S4.7, Theorem~4.7.2 (p.~574).
+\href{https://math.mit.edu/~rstan/ec/ec1.pdf\#page=574}{Author's text}.
+
+\bibitem{sloane2}
+N.~J.~A. Sloane, \emph{Coefficients of Chebyshev polynomials:
+$n(2n+1)4^{n-1}$}, OEIS A002700, Name; recurrence by C.~Barker,
+15~June 2015. \url{https://oeis.org/A002700}.
+
+\bibitem{sloane1}
+N.~J.~A. Sloane, \emph{$a(n)=2^{n-2}\binom{n+1}{2}$}, OEIS A052482,
+16~March 2000, Name; generating function and recurrence by C.~Barker,
+22~September 2017. \url{https://oeis.org/A052482}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{A complete finite certificate}\label{app:certificate}
+The following Python~3 program has no third-party dependencies. It constructs
+$T$ and $u$ from the column definition, computes $v_0,\ldots,v_{17}$, and
+checks every coordinate of~\eqref{eq:certificate}. The expected output is
+a list of 42 zeros.
+\lstinputlisting{certificate_core.py}
+
+\bigskip\noindent
+\textcopyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

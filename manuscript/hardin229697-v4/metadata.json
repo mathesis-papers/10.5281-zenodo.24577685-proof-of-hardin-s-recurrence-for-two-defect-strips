@@ -1,0 +1,24 @@
+{
+  "id": "hardin229697",
+  "revision": 4,
+  "problem_ids": [
+    "hardin229697",
+    "hardin229696"
+  ],
+  "topic": "Sharp recurrences, rational generating functions and an indexing correction for canonical three-colourings of horizontal–antidiagonal strips with exactly two defects",
+  "title": "Proof of Hardin's recurrence for two-defect strips",
+  "creators": [
+    {
+      "name": "Ma, Haobo",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Zhang, Wenlin",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We prove Hardin's empirical recurrence in OEIS A229697, revision 10 (8 April 2021), Formula, for canonical three-colourings of a 4-by-n horizontal–antidiagonal strip with exactly two monochromatic bonds, for every n ≥ 18. Its rational generating function has reduced denominator (1−9x+15x²−6x³)³: order nine is minimal and the onset 18 is sharp. For A229694 the same argument gives proofs of four further generating functions (R₂, R₃, C₃, C₄) and rederives two known path formulas (R₁, C₂). It also corrects the column-two cross-reference shift.",
+  "summary": "Exact transfers prove the width-four recurrence and seven rational generating functions with minimal eventual orders and sharp onsets. The formulas for R₂, C₃ and C₄ prove the empirical generating functions of R. J. Mathar (29 September 2013) in A229695, A229689 and A229690. The path subfamilies recover the earlier formulas of Sloane and Barker. The column-two cross-reference in A229694 has shift h−1 rather than h+1. Rationality extends to every fixed height and defect budget; rows and columns numbered 5–7 are outside the stated coverage.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/ce43a5c56872828d361b7cc33f39baf7fb3c38e7/D5/S3/StatisticalMechanics/Potts/StripDefectsTwo/HardinA229697Strip.lean"
+}
