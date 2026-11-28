@@ -31,6 +31,7 @@
     "concept_doi": "10.5281/zenodo.24577685",
     "current_version": 4,
     "doi": "10.5281/zenodo.24577686",
+    "kind": "note",
     "lean_source": {
       "revision": "ce43a5c56872828d361b7cc33f39baf7fb3c38e7",
       "url": "https://github.com/the-omega-institute/trureturing/blob/ce43a5c56872828d361b7cc33f39baf7fb3c38e7/D5/S3/StatisticalMechanics/Potts/StripDefectsTwo/HardinA229697Strip.lean"
@@ -55,10 +56,12 @@
     "title": "Proof of Hardin's recurrence for two-defect strips",
     "versions": [
       {
+        "changelog": null,
         "previous_version": null,
         "published_on": "2026-11-27T20:30:54.473095854Z",
         "revision": "4",
-        "version": 4
+        "version": 4,
+        "version_label": null
       }
     ],
     "work": "hardin229697"
