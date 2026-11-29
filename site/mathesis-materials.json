@@ -1,11 +1,11 @@
 {
-  "schema": "mathesis.materials.v1",
-  "work": "hardin229697",
-  "version": 4,
-  "repository_url": "https://github.com/mathesis-papers/hardin229697",
-  "site_url": "https://papers.trureturing.org/hardin229697/",
   "doi": "10.5281/zenodo.24577686",
   "reading": {},
+  "repository_url": "https://github.com/mathesis-papers/hardin229697",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/hardin229697/",
   "slides": [],
-  "visualizations": []
+  "version": 4,
+  "visualizations": [],
+  "work": "hardin229697"
 }
